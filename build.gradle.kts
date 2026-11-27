@@ -4,12 +4,28 @@ plugins {
 
 sourceSets {
     main {
-        kotlin.srcDir("src")
+        kotlin.srcDir("src/main/kotlin")
     }
+    test {
+        kotlin.srcDir("src/test/kotlin")
+    }
+}
+
+kotlin {
+    jvmToolchain(24)
+}
+
+dependencies {
+    testImplementation(libs.kotest.assertions.core)
+    testImplementation(libs.kotest.runner.junit5)
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 tasks {
     wrapper {
-        gradleVersion = "9.2.1"
+        gradleVersion = "9.9.2"
     }
 }
