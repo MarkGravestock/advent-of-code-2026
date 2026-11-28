@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.2.21"
+    kotlin("jvm") version "2.4.21"
 }
 
 sourceSets {
@@ -12,7 +12,7 @@ sourceSets {
 }
 
 kotlin {
-    jvmToolchain(24)
+    jvmToolchain(25)
 }
 
 dependencies {
@@ -26,6 +26,6 @@ tasks.test {
 
 tasks {
     wrapper {
-        gradleVersion = "9.9.2"
+        gradleVersion = "9.9.3"
     }
 }

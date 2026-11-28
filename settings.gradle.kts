@@ -6,7 +6,7 @@ dependencyResolutionManagement {
     }
 }
 
-val kotestVersion = "6.0.2"
+val kotestVersion = "6.2.7"
 
 dependencyResolutionManagement {
     versionCatalogs {
