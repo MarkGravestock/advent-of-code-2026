@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+# Blocks the commit unless the guardrails pass. Installed automatically by the
+# `installGitHooks` Gradle task (sets core.hooksPath to .githooks).
+# Bypass only in an emergency: git commit --no-verify
+echo "pre-commit: running ./gradlew check" >&2
+
+if ! ./gradlew check --quiet --console=plain; then
+  echo "" >&2
+  echo "pre-commit: ./gradlew check failed — commit blocked." >&2
+  echo "Formatting issues: run ./gradlew spotlessApply, then re-stage." >&2
+  exit 1
+fi

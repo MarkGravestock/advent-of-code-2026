@@ -1,0 +1,8 @@
+# Overrides on top of detekt's default config (buildUponDefaultConfig = true).
+# Regenerate the full defaults for reference with: ./gradlew detektGenerateConfig
+
+complexity:
+  # Code health: cognitive complexity catches nesting that cyclomatic counts miss.
+  CognitiveComplexMethod:
+    active: true
+    allowedComplexity: 15
