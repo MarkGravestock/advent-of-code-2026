@@ -3,13 +3,13 @@ import java.security.MessageDigest
 import kotlin.io.path.Path
 import kotlin.io.path.readLines
 
-fun dayFilePart(day: Int) = "Day${String.format("""%02d""", day)}"
+fun dayFilePart(day: Int) = "Day${day.toString().padStart(2, '0')}"
 
 fun readInputForDay(day: Int) = readInput(dayFilePart(day))
 
 fun readTestInputForDay(day: Int) = readInput("${dayFilePart(day)}_test")
 
-fun readTestInputForDay(day: Int, number: Int) = readInput("${dayFilePart(day)}_test${number}")
+fun readTestInputForDay(day: Int, number: Int) = readInput("${dayFilePart(day)}_test$number")
 
 fun readInput(name: String) = Path("src/main/resources/$name.txt").readLines()
 
