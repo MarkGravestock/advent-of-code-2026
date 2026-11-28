@@ -31,3 +31,7 @@ jobs:
       if: always()
       with:
         report_paths: '**/build/test-results/**/TEST-*.xml'
+        detailed_summary: true
+        include_passed: true
+        group_suite: true
+        include_time_in_summary: true
