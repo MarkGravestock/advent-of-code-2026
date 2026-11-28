@@ -1,0 +1,5 @@
+# Match .editorconfig: LF everywhere (shell hooks break with CRLF), CRLF only for Windows scripts.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
