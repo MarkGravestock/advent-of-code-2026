@@ -66,11 +66,12 @@ dependencies {
 }
 
 // Commit gate: point git at the versioned hooks in .githooks so `check` runs before every commit.
-val installGitHooks by tasks.registering(Exec::class) {
-    description = "Configures git to use the hooks in .githooks."
-    commandLine("git", "config", "core.hooksPath", ".githooks")
-    isIgnoreExitValue = true // not a git checkout (e.g. source archive): nothing to install
-}
+val installGitHooks =
+    tasks.register<Exec>("installGitHooks") {
+        description = "Configures git to use the hooks in .githooks."
+        commandLine("git", "config", "core.hooksPath", ".githooks")
+        isIgnoreExitValue = true // not a git checkout (e.g. source archive): nothing to install
+    }
 
 tasks {
     // Installs on any build and on IntelliJ Gradle sync, so a fresh clone is covered.
