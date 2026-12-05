@@ -35,15 +35,7 @@ class Day01Part1Test :
             test("it calculates the product of the most common IDs in the real data") {
                 val testInput = readInputForDay(1)
 
-                val ids = testInput.map { it.toInt() }
-
-                val countsOfIds = ids.groupingBy { it }.eachCount()
-
-                val idsSortedByCount = countsOfIds.entries.sortedByDescending { it.value }.associate { it.toPair() }
-                val topThree = idsSortedByCount.toList().take(3)
-
-                val top3ids = topThree.map { it.first.toLong() }
-                val total = top3ids.fold(1L) { acc, n -> acc * n }
+                val total = calculateProductOfMostCommonIds(testInput)
 
                 total shouldBe 294403265
             }
@@ -56,15 +48,7 @@ class Day01Part2Test :
             test("it calculates the product of the least common IDs in the test data") {
                 val testInput = readTestInputForDay(1)
 
-                val ids = testInput.map { it.toInt() }
-
-                val countsOfIds = ids.groupingBy { it }.eachCount()
-
-                val idsSortedByCount = countsOfIds.entries.sortedBy { it.value }.associate { it.toPair() }
-                val topThree = idsSortedByCount.toList().take(3)
-
-                val top3ids = topThree.map { it.first.toLong() }
-                val total = top3ids.fold(1L) { acc, n -> acc * n }
+                val total = calculateProductOfLeastCommonIds(testInput)
 
                 total shouldBe 193050
             }
@@ -72,15 +56,7 @@ class Day01Part2Test :
             test("it calculates the product of the least common IDs in the real data") {
                 val testInput = readInputForDay(1)
 
-                val ids = testInput.map { it.toInt() }
-
-                val countsOfIds = ids.groupingBy { it }.eachCount()
-
-                val idsSortedByCount = countsOfIds.entries.sortedBy { it.value }.associate { it.toPair() }
-                val topThree = idsSortedByCount.toList().take(3)
-
-                val top3ids = topThree.map { it.first.toLong() }
-                val total = top3ids.fold(1L) { acc, n -> acc * n }
+                val total = calculateProductOfLeastCommonIds(testInput)
 
                 total shouldBe 27766011
             }

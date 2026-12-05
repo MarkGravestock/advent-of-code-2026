@@ -15,3 +15,29 @@ fun main() {
     part1(input).println()
     part2(input).println()
 }
+
+fun calculateProductOfMostCommonIds(testInput: List<String>): Long {
+    val ids = testInput.map { it.toInt() }
+
+    val countsOfIds = ids.groupingBy { it }.eachCount()
+
+    val idsSortedByCount = countsOfIds.entries.sortedByDescending { it.value }.associate { it.toPair() }
+    val topThree = idsSortedByCount.toList().take(3)
+
+    val top3ids = topThree.map { it.first.toLong() }
+    val total = top3ids.fold(1L) { acc, n -> acc * n }
+    return total
+}
+
+fun calculateProductOfLeastCommonIds(testInput: List<String>): Long {
+    val ids = testInput.map { it.toInt() }
+
+    val countsOfIds = ids.groupingBy { it }.eachCount()
+
+    val idsSortedByCount = countsOfIds.entries.sortedBy { it.value }.associate { it.toPair() }
+    val topThree = idsSortedByCount.toList().take(3)
+
+    val top3ids = topThree.map { it.first.toLong() }
+    val total = top3ids.fold(1L) { acc, n -> acc * n }
+    return total
+}
