@@ -27,6 +27,7 @@ dependencies {
     testImplementation(libs.kotest.assertions.core)
     testImplementation(libs.kotest.runner.junit6)
     testImplementation(libs.kotest.property)
+    testImplementation(libs.kotest.assertions.table)
 }
 
 tasks.test {
