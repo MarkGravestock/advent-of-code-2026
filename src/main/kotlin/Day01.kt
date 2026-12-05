@@ -16,28 +16,27 @@ fun main() {
     part2(input).println()
 }
 
-fun calculateProductOfMostCommonIds(testInput: List<String>): Long {
-    val ids = testInput.map { it.toInt() }
+private const val IDS_TO_MULTIPLY = 3
 
-    val countsOfIds = ids.groupingBy { it }.eachCount()
+fun calculateProductOfMostCommonIds(input: List<String>): Long =
+    productOfIdsRankedBy(
+        input,
+        compareByDescending {
+            it.value
+        },
+    )
 
-    val idsSortedByCount = countsOfIds.entries.sortedByDescending { it.value }.associate { it.toPair() }
-    val topThree = idsSortedByCount.toList().take(3)
+fun calculateProductOfLeastCommonIds(input: List<String>): Long = productOfIdsRankedBy(input, compareBy { it.value })
 
-    val top3ids = topThree.map { it.first.toLong() }
-    val total = top3ids.fold(1L) { acc, n -> acc * n }
-    return total
-}
-
-fun calculateProductOfLeastCommonIds(testInput: List<String>): Long {
-    val ids = testInput.map { it.toInt() }
-
-    val countsOfIds = ids.groupingBy { it }.eachCount()
-
-    val idsSortedByCount = countsOfIds.entries.sortedBy { it.value }.associate { it.toPair() }
-    val topThree = idsSortedByCount.toList().take(3)
-
-    val top3ids = topThree.map { it.first.toLong() }
-    val total = top3ids.fold(1L) { acc, n -> acc * n }
-    return total
-}
+private fun productOfIdsRankedBy(
+    input: List<String>,
+    order: Comparator<Map.Entry<Int, Int>>,
+): Long =
+    input
+        .map { it.toInt() }
+        .groupingBy { it }
+        .eachCount()
+        .entries
+        .sortedWith(order)
+        .take(IDS_TO_MULTIPLY)
+        .fold(1L) { product, (id, _) -> product * id }
