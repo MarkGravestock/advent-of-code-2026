@@ -135,7 +135,8 @@ private fun findBestInstruction(
     testProgram: String,
     currentWaypoint: Char,
 ): Char {
-    var bestInstruction = 'x'
+    var bestInstruction: Char? = null
+
     var bestDistance = 0
     for (instruction in testProgram) {
         val distance = calculateDistanceToNextWaypoint(currentWaypoint, instruction)
@@ -144,5 +145,5 @@ private fun findBestInstruction(
             bestInstruction = instruction
         }
     }
-    return bestInstruction
+    return bestInstruction!!
 }
