@@ -78,20 +78,71 @@ private fun calculateDistanceToNextWaypoint(
 class Day02Part2Test :
     FunSpec(
         {
-            test("it calculates the product of the least common IDs in the test data") {
-                val testInput = readTestInputForDay(1)
+            test("it find the best next instruction to maximize the distance to the next waypoint") {
+                forAll(
+                    row("rybryb", 'r', 'r'),
+                    row("ybryb", 'r', 'r'),
+                    row("ybyb", 'r', 'b'),
+                    row("yyb", 'b', 'b'),
+                    row("yy", 'b', 'y'),
+                    row("y", 'y', 'y'),
+                ) { testProgram, currentWaypoint, expectedBestInstruction ->
+                    val bestInstruction = findBestInstruction(testProgram, currentWaypoint)
 
-                val total = calculateProductOfLeastCommonIds(testInput)
-
-                total shouldBe 193050
+                    bestInstruction shouldBe expectedBestInstruction
+                }
             }
 
-            test("it calculates the product of the least common IDs in the real data") {
-                val testInput = readInputForDay(1)
+            test("it calculates the total distance for the program") {
+                forAll(
+                    row("rybryb", 32),
+                    row("vrvbvg", 33),
+                    row("groovyyoyo", 55),
+                    row("roygbvroygbvroygbv", 103),
+                ) { testProgram, expectedDistance ->
+                    val totalDistance = calculateFurthestDistanceForProgram(testProgram)
 
-                val total = calculateProductOfLeastCommonIds(testInput)
+                    totalDistance shouldBe expectedDistance
+                }
+            }
 
-                total shouldBe 27766011
+            test("it calculates the furthest distance for Day 2 input")
+            {
+                val testInput = readInputForDay(2)
+
+                val totalDistance = calculateFurthestDistanceForProgram(testInput.first())
+
+                totalDistance shouldBe 6433
             }
         },
     )
+
+private fun calculateFurthestDistanceForProgram(testProgram: String): Int {
+    var remainingProgram = testProgram
+    var currentWaypoint = 'r'
+    var totalDistance = 0
+
+    while (remainingProgram.isNotEmpty()) {
+        val bestInstruction = findBestInstruction(remainingProgram, currentWaypoint)
+        totalDistance += calculateDistanceToNextWaypoint(currentWaypoint, bestInstruction)
+        currentWaypoint = bestInstruction
+        remainingProgram = remainingProgram.replaceFirst(bestInstruction.toString(), "")
+    }
+    return totalDistance
+}
+
+private fun findBestInstruction(
+    testProgram: String,
+    currentWaypoint: Char,
+): Char {
+    var bestInstruction = 'x'
+    var bestDistance = 0
+    for (instruction in testProgram) {
+        val distance = calculateDistanceToNextWaypoint(currentWaypoint, instruction)
+        if (distance > bestDistance) {
+            bestDistance = distance
+            bestInstruction = instruction
+        }
+    }
+    return bestInstruction
+}
